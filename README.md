@@ -1,0 +1,163 @@
+# Resume Authenticity Prediction
+
+A machine-learning project that analyzes resume-related features and predicts whether a resume is authentic or AI-generated. The project uses Python, pandas, NumPy, and scikit-learn for data analysis, model development, evaluation, and hyperparameter tuning, with a Streamlit application for interactive use.
+
+## Project Overview
+
+The goal of this project is to explore resume characteristics and build a machine-learning model around the `is_authentic` target variable.
+
+The dataset contains **12,500 resume records**. The project explores multiple regression-based machine-learning models and uses **Random Forest Regression with GridSearchCV** for model tuning.
+
+## Features
+
+* Loads and analyzes a resume authenticity dataset
+* Performs exploratory data analysis
+* Defines `is_authentic` as the target variable
+* Splits data into training and testing sets
+* Compares multiple machine-learning models
+* Uses Random Forest Regression
+* Performs hyperparameter tuning with GridSearchCV
+* Evaluates models using Mean Squared Error (MSE)
+* Saves the trained model for later use
+* Provides a Streamlit application for interactive predictions
+
+## Machine Learning Workflow
+
+The project follows this general workflow:
+
+1. Load the resume authenticity dataset
+2. Explore and preprocess the data
+3. Separate input features from the target variable
+4. Split the dataset into training and testing sets
+5. Train and compare multiple regression models
+6. Tune the Random Forest model using GridSearchCV
+7. Evaluate predictions using Mean Squared Error
+8. Save the trained model and feature metadata
+9. Use the trained model through the Streamlit application
+
+### Train/Test Split
+
+The dataset is divided using an **80/20 train-test split** with `random_state=42`.
+
+* Total records: **12,500**
+* Training set: **80%**
+* Testing set: **20%**
+
+## Models Explored
+
+The notebook evaluates several machine-learning approaches, including:
+
+* Linear Regression
+* Ridge Regression
+* Lasso Regression
+* Decision Tree Regression
+* Random Forest Regression
+* Support Vector Regression
+
+Random Forest Regression is further tuned using `GridSearchCV`.
+
+### Random Forest Configuration
+
+The reported best parameters were:
+
+```text
+n_estimators = 100
+max_depth = None
+min_samples_split = 2
+min_samples_leaf = 1
+```
+
+The notebook reports a test MSE of **0.0** for the tuned Random Forest model and a cross-validated MSE of **0.0**.
+
+Because the target variable represents authenticity, these results should be interpreted in the context of the dataset and modeling approach rather than as evidence of perfect real-world prediction performance.
+
+## Technologies
+
+* **Python**
+* **Pandas**
+* **NumPy**
+* **Scikit-learn**
+* **Joblib**
+* **Streamlit**
+* **Jupyter Notebook**
+* **Git & GitHub**
+
+## Repository Structure
+
+```text
+Data_Analysis_Project_On_Resume_Authenticity_Dataset/
+│
+├── Data_Analysis_Project_On_Resume_Authenticity_Dataset.ipynb
+├── app.py
+├── feature_names.json
+├── selected_features.json
+├── model.pkl
+├── requirements.txt
+├── resume_authenticity_dataset.csv
+└── .gitignore
+```
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Ammara27/Data_Analysis_Project_On_Resume_Authenticity_Dataset.git
+cd Data_Analysis_Project_On_Resume_Authenticity_Dataset
+```
+
+Install the required Python packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running the Streamlit Application
+
+Start the application with:
+
+```bash
+streamlit run app.py
+```
+
+The Streamlit interface can then be opened in a web browser to interact with the trained model.
+
+## Model Files
+
+The repository includes the trained model and supporting feature metadata:
+
+* `model.pkl` — trained machine-learning model
+* `feature_names.json` — feature metadata used by the model
+* `selected_features.json` — selected feature information
+
+## Learning Outcomes
+
+This project provided practical experience with:
+
+* Data cleaning and analysis
+* Feature selection
+* Machine-learning model development
+* Train/test data splitting
+* Regression modeling
+* Random Forest algorithms
+* Hyperparameter optimization
+* Cross-validation
+* Model evaluation
+* Model serialization
+* Building a basic machine-learning application with Streamlit
+
+## Future Improvements
+
+Potential improvements include:
+
+* Evaluate classification-specific models for the binary authenticity target
+* Add precision, recall, F1-score, and confusion matrix analysis
+* Investigate potential data leakage
+* Improve validation methodology
+* Add explainable-AI techniques to understand model predictions
+* Expand the dataset with more diverse resume examples
+* Deploy the Streamlit application
+
+## Disclaimer
+
+This project is intended for educational and research purposes. Predictions should not be treated as definitive evidence that a resume was written by a human or generated by AI.
